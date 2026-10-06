@@ -4,7 +4,7 @@ The staged project has a finite verification surface: `npm run typecheck`, `npm 
 
 The source repair covers the CRM service, repository path configuration, JSON path resolution, and the session import boundary, plus the compatible ESLint/test setup. Pre-change copies are stored in `snapshots/service-before.ts.txt`, `repository-before.ts.txt`, `json-store-before.ts.txt`, `session-before.ts.txt`, and `package-before.json`. Reviewers can compare the old five-write conversion with the new single callback and verify that the data model fields remain intact.
 
-The completed [process record](evidence/verify-01.json) and [terminal log](evidence/verify-01.log) preserve the actual command, exit code, log, and isolated review working directory. A green typecheck proves TypeScript consistency; tests prove one-process behavior and side-effect boundaries; ESLint proves the configured rules run; the Next build proves the application bundles. None proves crash-safe file commits, cross-process locking, production authentication, or worker delivery. Those limits are part of the handoff.
+The completed [process record](evidence/verify-01.json) preserves the actual command and exit code. The terminal log it names (`verify-01.log`) was never committed to this repo. A green typecheck proves TypeScript consistency; tests prove one-process behavior and side-effect boundaries; ESLint proves the configured rules run; the Next build proves the application bundles. None proves crash-safe file commits, cross-process locking, production authentication, or worker delivery. Those limits are part of the handoff.
 
 The captured Founder run completed `npm run typecheck`, `npm test` (5 passed), `npm run lint`, and `npm run build` with exit code 0.
 
@@ -32,4 +32,13 @@ npm run build
 if ($LASTEXITCODE -ne 0) { throw 'Build failed' }
 ```
 
-Expect five passing service tests with no skipped tests. The fixture chooses its own temporary JSON path and restores the previous environment setting when finished. Build and lint do not replace a browser walkthrough or verify real authentication.
+Expect seven passing service tests with no skipped tests. The fixture chooses its own temporary JSON path and restores the previous environment setting when finished. Build and lint do not replace a browser walkthrough or verify real authentication.
+
+## Status note (2026-10-06 documentation pass)
+
+- **Suite re-run:** `tsx --test tests/crm.test.ts` on Node 22.16.0 gave `# tests 7 / # pass 7 / # fail 0` (tsx 4.23.x; the lockfile pins 4.23.13). Typecheck, lint and build were not re-run.
+- **Practice exercises:** every Check in [05-PRACTICE](05-PRACTICE.md) was executed against the current source.
+  - Exercises 1, 2, 3 and 4 were run as appended tests; the sabotages in 1 and 2 used scratch copies.
+  - The Exercise 5 solution was run on a scratch copy (10 of 10 with the practice tests).
+  - Exercise 6 was run against a temporary copy of `data/crm-db.json`.
+- **Exercise numbering:** 05 previously had two exercises numbered 5. It now runs 1-7 with Goal and Check sections.
